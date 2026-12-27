@@ -49,7 +49,7 @@ export function formatInput(
 		state?: Readonly<Record<string, unknown>>;
 	} = {},
 ): string {
-	const message = userMessage.trim().slice(0, 1500);
+	const message = clipMiddle(userMessage.trim(), 1500);
 	const state = Object.entries(options.state ?? {}).filter(([, value]) => value != null);
 	const history = (options.history ?? []).slice(-4);
 	if (state.length === 0 && history.length === 0) return message;
@@ -66,6 +66,16 @@ export function formatInput(
 	}
 	parts.push(`[USER]\n${message}`);
 	return parts.join('\n');
+}
+
+/** Keeps the start and the end of a long message, as `_clip_middle` does in Python: the question is often last. */
+function clipMiddle(text: string, limit: number): string {
+	if (text.length <= limit) return text;
+	const chars = [...text]; // code points, so the cut matches Python's and never splits an emoji
+	if (chars.length <= limit) return text;
+	const head = Math.max(32, Math.floor((limit * 11) / 15));
+	const tail = Math.max(16, limit - head - 20);
+	return `${chars.slice(0, head).join('').trimEnd()}\n...\n${chars.slice(-tail).join('').trimStart()}`;
 }
 
 /** Parses the SLM's answer; anything malformed is `null` and the caller fails closed. */
