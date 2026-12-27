@@ -170,6 +170,15 @@ def test_results_go_after_the_last_user_message_without_mutating_input():
     assert out[0] == messages[0] and out[1]["content"].startswith("q\n\n<untrusted")
 
 
+def test_results_go_after_a_last_user_message_made_of_parts():
+    parts = [{"type": "text", "text": "what is this?"}, {"type": "image_url", "image_url": {"url": "https://example.com/a.png"}}]
+    messages = [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "hello"}, {"role": "user", "content": parts}]
+    out = with_search_results(messages, HIT)
+    assert out[:2] == messages[:2]
+    assert out[2]["content"] == [*parts, {"type": "text", "text": render_results(HIT)}]
+    assert len(parts) == 2
+
+
 # --- SLM client -------------------------------------------------------------
 
 async def test_client_sends_the_prefilled_request_and_scores_the_answer():

@@ -57,9 +57,16 @@ def with_search_results(
     if block is None:
         return out
     for message in reversed(out):
-        if message.get("role") == "user" and isinstance(message.get("content"), str):
-            message["content"] = f"{message['content']}\n\n{block}"
-            return out
+        if message.get("role") != "user":
+            continue
+        content = message.get("content")
+        if isinstance(content, str):
+            message["content"] = f"{content}\n\n{block}"
+        elif isinstance(content, list):  # text and image parts
+            message["content"] = [*content, {"type": "text", "text": block}]
+        else:
+            break
+        return out
     out.append({"role": "user", "content": block})
     return out
 
