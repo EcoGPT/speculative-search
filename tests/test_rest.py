@@ -126,6 +126,14 @@ def test_missing_predictions_fail(rows):
     assert not gate.score(gate_rows, predictions, 0.7)["passed"]
 
 
+async def test_a_server_that_never_answers_cannot_pass_the_gate(rows):
+    for split, run in (("eval_gate", lambda r, p: gate.score(r, p, 0.7)["passed"]), ("dev", lambda r, p: gate.calibrate(r, p)["certified"])):
+        split_rows = [r for r in rows if r["meta"]["split"] == split]
+        predictions = await gate.predict(split_rows, endpoint="http://127.0.0.1:9/v1", model="m", prefill=True, concurrency=16)
+        assert predictions == {}
+        assert run(split_rows, predictions) is False
+
+
 def test_calibration_picks_lowest_passing_bar_and_refuses_the_sealed_split(rows):
     dev = [r for r in rows if r["meta"]["split"] == "dev"]
     result = gate.calibrate(dev, _predictions(dev, p=0.8))
@@ -201,7 +209,7 @@ async def test_client_never_raises():
 
     client = SLMClient("http://slm/v1", "m", client=httpx.AsyncClient(transport=httpx.MockTransport(boom)))
     result = await client.interpret("q")
-    assert result.interpretation is None and result.p_search is None
+    assert result.interpretation is None and result.p_search is None and result.failed
 
 
 async def test_unprefilled_mode_for_servers_without_continue_final_message():
