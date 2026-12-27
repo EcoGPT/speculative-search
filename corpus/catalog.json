@@ -1,0 +1,1986 @@
+{
+ "locales": [
+  "en",
+  "es",
+  "pt",
+  "fr",
+  "de"
+ ],
+ "country_by_locale": {
+  "de": [
+   "DE",
+   "AT",
+   "CH"
+  ],
+  "en": [
+   "US",
+   "GB",
+   "CA",
+   "AU"
+  ],
+  "es": [
+   "ES",
+   "MX",
+   "CO",
+   "AR"
+  ],
+  "fr": [
+   "FR",
+   "CA",
+   "BE",
+   "CH"
+  ],
+  "pt": [
+   "BR",
+   "PT"
+  ]
+ },
+ "fresh": [
+  {
+   "key": "fresh_nvidia_earnings",
+   "category": "earnings",
+   "anchor": "nvidia",
+   "recency": "month",
+   "query": "Nvidia latest quarterly earnings {year}",
+   "followup_query": "Nvidia latest quarterly earnings revenue {year}",
+   "prompts": {
+    "de": [
+     "neueste Nvidia Quartalszahlen",
+     "aktuelle Nvidia Ergebnisse"
+    ],
+    "en": [
+     "latest nvidia earnings report",
+     "how did nvidia do on earnings?"
+    ],
+    "es": [
+     "últimos resultados trimestrales de nvidia",
+     "ganancias recientes de nvidia"
+    ],
+    "fr": [
+     "derniers résultats trimestriels nvidia",
+     "bénéfices récents de nvidia"
+    ],
+    "pt": [
+     "últimos resultados trimestrais da nvidia",
+     "lucro recente da nvidia"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "wie hoch war der Umsatz dabei?",
+     "und wie hat die Aktie reagiert?"
+    ],
+    "en": [
+     "what was their revenue?",
+     "how did the stock react?"
+    ],
+    "es": [
+     "¿cuál fue su facturación?",
+     "¿cómo reaccionó la acción?"
+    ],
+    "fr": [
+     "quel a été leur chiffre d’affaires ?",
+     "comment l’action a-t-elle réagi ?"
+    ],
+    "pt": [
+     "qual foi a receita deles?",
+     "como a ação reagiu?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Fasse die neuesten Nvidia Zahlen zusammen",
+     "Nvidia meldete starkes Wachstum im Rechenzentrumsgeschäft."
+    ],
+    "en": [
+     "Tell me about Nvidia latest earnings",
+     "Nvidia reported strong data center growth in its latest quarter."
+    ],
+    "es": [
+     "Háblame de los últimos resultados de Nvidia",
+     "Nvidia reportó un fuerte crecimiento en centros de datos."
+    ],
+    "fr": [
+     "Parle-moi des derniers résultats de Nvidia",
+     "Nvidia a annoncé une forte croissance dans les centres de données."
+    ],
+    "pt": [
+     "Fale sobre os últimos resultados da Nvidia",
+     "A Nvidia reportou forte crescimento em data centers."
+    ]
+   }
+  },
+  {
+   "key": "fresh_iphone_price",
+   "category": "pricing",
+   "anchor": "iphone",
+   "recency": "month",
+   "query": "latest iPhone current price {year}",
+   "followup_query": "latest iPhone price {year}",
+   "prompts": {
+    "de": [
+     "aktueller Preis für das neueste iPhone",
+     "was kostet das neue iPhone?"
+    ],
+    "en": [
+     "how much does the newest iphone cost right now?",
+     "current price of the latest iphone"
+    ],
+    "es": [
+     "cuánto cuesta el último iphone hoy",
+     "precio actual del iphone más nuevo"
+    ],
+    "fr": [
+     "quel est le prix du dernier iphone actuellement ?",
+     "combien coûte le nouvel iphone"
+    ],
+    "pt": [
+     "quanto custa o novo iphone hoje?",
+     "preço atual do último iphone"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "wie viel kostet es jetzt?",
+     "gibt es ein Pro-Modell davon?"
+    ],
+    "en": [
+     "how much does it cost now?",
+     "what is the starting price?"
+    ],
+    "es": [
+     "¿cuánto cuesta ahora?",
+     "¿cuál es el precio inicial?"
+    ],
+    "fr": [
+     "combien coûte-t-il maintenant ?",
+     "quel est le prix de départ ?"
+    ],
+    "pt": [
+     "quanto custa agora?",
+     "qual é o preço inicial?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Welches ist das neueste iPhone?",
+     "Apple hat die aktuelle iPhone-Generation im Herbst vorgestellt."
+    ],
+    "en": [
+     "What is the newest iPhone?",
+     "Apple introduced its current iPhone lineup in the fall."
+    ],
+    "es": [
+     "¿Cuál es el iPhone más nuevo?",
+     "Apple presentó su generación actual de iPhone en otoño."
+    ],
+    "fr": [
+     "Quel est le dernier iPhone ?",
+     "Apple a présenté sa gamme actuelle d’iPhone à l’automne."
+    ],
+    "pt": [
+     "Qual é o iPhone mais recente?",
+     "A Apple lançou sua linha atual de iPhone no outono."
+    ]
+   }
+  },
+  {
+   "key": "fresh_fed_rate",
+   "category": "policy",
+   "anchor": "fed",
+   "country": "US",
+   "recency": "month",
+   "query": "Federal Reserve current interest rate decision {year}",
+   "followup_query": "Federal Reserve next FOMC meeting rate decision {year}",
+   "prompts": {
+    "de": [
+     "aktueller US Leitzins der Fed",
+     "hat die Fed die Zinsen gesenkt?"
+    ],
+    "en": [
+     "current federal reserve interest rate",
+     "did the fed cut interest rates?"
+    ],
+    "es": [
+     "tasa de interés actual de la reserva federal",
+     "¿bajó las tasas la fed?"
+    ],
+    "fr": [
+     "taux directeur actuel de la fed",
+     "la fed a-t-elle baissé les taux ?"
+    ],
+    "pt": [
+     "taxa de juros atual do federal reserve",
+     "o fed cortou os juros?"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "wann ist die nächste Sitzung?",
+     "haben sie ihn gesenkt?"
+    ],
+    "en": [
+     "when is the next meeting?",
+     "did they cut it this week?"
+    ],
+    "es": [
+     "¿cuándo es la próxima reunión?",
+     "¿lo bajaron esta semana?"
+    ],
+    "fr": [
+     "quand a lieu la prochaine réunion ?",
+     "l’ont-ils baissé cette semaine ?"
+    ],
+    "pt": [
+     "quando é a próxima reunião?",
+     "eles cortaram esta semana?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Was macht die US-Notenbank gerade?",
+     "Die Federal Reserve steuert den US-Leitzins über den FOMC."
+    ],
+    "en": [
+     "What is the Fed doing with rates?",
+     "The Federal Reserve sets the federal funds target range at FOMC meetings."
+    ],
+    "es": [
+     "¿Qué hace la Fed con las tasas?",
+     "La Reserva Federal fija la tasa objetivo en las reuniones del FOMC."
+    ],
+    "fr": [
+     "Que fait la Fed avec les taux ?",
+     "La Réserve fédérale fixe sa fourchette cible lors des réunions du FOMC."
+    ],
+    "pt": [
+     "O que o Fed faz com os juros?",
+     "O Federal Reserve define a taxa alvo nas reuniões do FOMC."
+    ]
+   }
+  },
+  {
+   "key": "fresh_ucl_news",
+   "category": "sports",
+   "anchor": "champions league",
+   "recency": "week",
+   "query": "UEFA Champions League results standings {year}",
+   "followup_query": "UEFA Champions League latest results schedule {year}",
+   "prompts": {
+    "de": [
+     "aktuelle Champions League Ergebnisse diese Woche",
+     "Champions League Tabelle aktuell"
+    ],
+    "en": [
+     "champions league results this week",
+     "latest uefa champions league standings"
+    ],
+    "es": [
+     "resultados de la champions league esta semana",
+     "tabla actual de la champions league"
+    ],
+    "fr": [
+     "résultats ligue des champions cette semaine",
+     "classement actuel ligue des champions"
+    ],
+    "pt": [
+     "resultados da champions league essa semana",
+     "classificação atual da champions league"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "wer hat das letzte Spiel gewonnen?",
+     "wann ist das nächste Spiel?"
+    ],
+    "en": [
+     "who won the latest match?",
+     "when is the next fixture?"
+    ],
+    "es": [
+     "¿quién ganó el último partido?",
+     "¿cuándo es la próxima jornada?"
+    ],
+    "fr": [
+     "qui a gagné le dernier match ?",
+     "quand est la prochaine journée ?"
+    ],
+    "pt": [
+     "quem ganhou o último jogo?",
+     "quando é a próxima rodada?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Erzähl mir vom neuen Champions-League-Format",
+     "Die UEFA Champions League nutzt eine gemeinsame Ligaphase."
+    ],
+    "en": [
+     "How does the Champions League format work?",
+     "The UEFA Champions League uses a single league phase before knockouts."
+    ],
+    "es": [
+     "¿Cómo funciona el formato de la Champions?",
+     "La UEFA Champions League usa una fase de liga antes de las eliminatorias."
+    ],
+    "fr": [
+     "Comment fonctionne la Ligue des champions ?",
+     "La Ligue des champions utilise une phase de ligue unique."
+    ],
+    "pt": [
+     "Como funciona a Champions League?",
+     "A UEFA Champions League usa uma fase de liga única antes do mata-mata."
+    ]
+   }
+  },
+  {
+   "key": "fresh_starship_launch",
+   "category": "news",
+   "anchor": "starship",
+   "recency": "month",
+   "query": "SpaceX Starship latest launch test flight {year}",
+   "followup_query": "SpaceX Starship latest test flight launch {year}",
+   "prompts": {
+    "de": [
+     "letzter SpaceX Starship Testflug",
+     "wann startet das nächste Starship?"
+    ],
+    "en": [
+     "latest spacex starship flight test news",
+     "when is the next starship launch?"
+    ],
+    "es": [
+     "último vuelo de prueba de spacex starship",
+     "cuándo es el próximo lanzamiento de starship"
+    ],
+    "fr": [
+     "dernier vol d’essai spacex starship",
+     "quand a lieu le prochain lancement starship"
+    ],
+    "pt": [
+     "último voo de teste da spacex starship",
+     "quando é o próximo lançamento da starship"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "wann war der letzte Start?",
+     "ist die Landung gelungen?"
+    ],
+    "en": [
+     "when was the last launch?",
+     "did the booster catch succeed?"
+    ],
+    "es": [
+     "¿cuándo fue el último lanzamiento?",
+     "¿lograron atrapar el propulsor?"
+    ],
+    "fr": [
+     "quand a eu lieu le dernier lancement ?",
+     "ont-ils rattrapé le booster ?"
+    ],
+    "pt": [
+     "quando foi o último lançamento?",
+     "conseguiram capturar o propulsor?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Was ist SpaceX Starship?",
+     "Starship ist eine vollständig wiederverwendbare Schwerlastrakete von SpaceX."
+    ],
+    "en": [
+     "What is SpaceX Starship?",
+     "Starship is SpaceX’s fully reusable super heavy-lift launch vehicle."
+    ],
+    "es": [
+     "¿Qué es SpaceX Starship?",
+     "Starship es el cohete superpesado totalmente reutilizable de SpaceX."
+    ],
+    "fr": [
+     "Qu’est-ce que SpaceX Starship ?",
+     "Starship est le lanceur super-lourd réutilisable de SpaceX."
+    ],
+    "pt": [
+     "O que é a SpaceX Starship?",
+     "Starship é o foguete superpesado reutilizável da SpaceX."
+    ]
+   }
+  },
+  {
+   "key": "fresh_python_release",
+   "category": "release",
+   "anchor": "python",
+   "recency": "year",
+   "query": "Python latest stable version release {year}",
+   "followup_query": "Python latest stable release version {year}",
+   "prompts": {
+    "de": [
+     "was ist die aktuellste Python Version?",
+     "neuestes Python Release"
+    ],
+    "en": [
+     "what is the latest stable version of python?",
+     "newest python release date"
+    ],
+    "es": [
+     "cuál es la última versión estable de python",
+     "fecha del último lanzamiento de python"
+    ],
+    "fr": [
+     "quelle est la dernière version stable de python ?",
+     "date de sortie dernière version python"
+    ],
+    "pt": [
+     "qual é a versão mais recente do python?",
+     "data de lançamento do último python"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "welche Version ist gerade aktuell?",
+     "wann kam sie heraus?"
+    ],
+    "en": [
+     "what is the latest stable version right now?",
+     "when did it come out?"
+    ],
+    "es": [
+     "¿cuál es la última versión estable ahora?",
+     "¿cuándo salió?"
+    ],
+    "fr": [
+     "quelle est la dernière version stable ?",
+     "quand est-elle sortie ?"
+    ],
+    "pt": [
+     "qual é a última versão estável agora?",
+     "quando foi lançada?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Ich richte eine neue Python-Umgebung ein",
+     "Nutze am besten eine aktuelle unterstützte Python-3-Version."
+    ],
+    "en": [
+     "I am setting up a new Python environment",
+     "Use a currently supported Python 3 release with a virtual environment."
+    ],
+    "es": [
+     "Estoy configurando un entorno nuevo de Python",
+     "Usa una versión actual de Python 3 con entorno virtual."
+    ],
+    "fr": [
+     "Je configure un nouvel environnement Python",
+     "Utilise une version actuelle de Python 3 avec un environnement virtuel."
+    ],
+    "pt": [
+     "Estou montando um ambiente novo de Python",
+     "Use uma versão atual suportada do Python 3 com ambiente virtual."
+    ]
+   }
+  },
+  {
+   "key": "fresh_oscars_winners",
+   "category": "news",
+   "anchor": "oscar",
+   "recency": "year",
+   "query": "Oscars Best Picture winner {year}",
+   "followup_query": "Oscars Academy Awards Best Picture winner {year}",
+   "prompts": {
+    "de": [
+     "wer hat die Oscars dieses Jahr gewonnen?",
+     "Oscar Gewinner Bester Film aktuell"
+    ],
+    "en": [
+     "who won best picture at the oscars this year?",
+     "latest academy awards winners"
+    ],
+    "es": [
+     "quién ganó el oscar a mejor película este año",
+     "ganadores recientes de los premios oscar"
+    ],
+    "fr": [
+     "qui a remporté l’oscar du meilleur film cette année ?",
+     "palmarès des derniers oscars"
+    ],
+    "pt": [
+     "quem ganhou o oscar de melhor filme este ano?",
+     "vencedores mais recentes do oscar"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "wer hat dieses Jahr Bester Film gewonnen?",
+     "wo lief die Verleihung?"
+    ],
+    "en": [
+     "who won best picture this year?",
+     "who hosted it?"
+    ],
+    "es": [
+     "¿quién ganó mejor película este año?",
+     "¿quién la presentó?"
+    ],
+    "fr": [
+     "qui a gagné le meilleur film cette année ?",
+     "qui l’a présentée ?"
+    ],
+    "pt": [
+     "quem ganhou melhor filme este ano?",
+     "quem apresentou?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Wann finden die Oscars statt?",
+     "Die Academy Awards finden jedes Frühjahr in Los Angeles statt."
+    ],
+    "en": [
+     "When are the Academy Awards held?",
+     "The Oscars take place each spring in Los Angeles."
+    ],
+    "es": [
+     "¿Cuándo son los premios Oscar?",
+     "Los premios de la Academia se celebran cada primavera en Los Ángeles."
+    ],
+    "fr": [
+     "Quand ont lieu les Oscars ?",
+     "La cérémonie des Oscars a lieu chaque printemps à Los Angeles."
+    ],
+    "pt": [
+     "Quando acontece o Oscar?",
+     "O Oscar acontece toda primavera em Los Angeles."
+    ]
+   }
+  },
+  {
+   "key": "fresh_f1_standings",
+   "category": "sports",
+   "anchor": "formula 1",
+   "recency": "week",
+   "query": "Formula 1 championship standings latest race {year}",
+   "followup_query": "Formula 1 drivers championship standings latest race {year}",
+   "prompts": {
+    "de": [
+     "aktuelle Formel 1 WM Stand",
+     "wer hat das letzte Formel 1 Rennen gewonnen?"
+    ],
+    "en": [
+     "current formula 1 driver standings",
+     "who won the latest f1 grand prix?"
+    ],
+    "es": [
+     "clasificación actual de pilotos fórmula 1",
+     "quién ganó el último gran premio de f1"
+    ],
+    "fr": [
+     "classement actuel pilotes formule 1",
+     "qui a gagné le dernier grand prix f1"
+    ],
+    "pt": [
+     "classificação atual pilotos fórmula 1",
+     "quem venceu o último gp de f1"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "wer führt gerade die WM an?",
+     "wer hat das letzte Rennen gewonnen?"
+    ],
+    "en": [
+     "who is leading the championship right now?",
+     "who won the last race?"
+    ],
+    "es": [
+     "¿quién lidera el campeonato ahora?",
+     "¿quién ganó la última carrera?"
+    ],
+    "fr": [
+     "qui mène le championnat actuellement ?",
+     "qui a gagné la dernière course ?"
+    ],
+    "pt": [
+     "quem está liderando o campeonato agora?",
+     "quem venceu a última corrida?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Wie funktioniert das F1-Punktesystem?",
+     "In der Formel 1 erhalten die Top 10 Punkte im Grand Prix."
+    ],
+    "en": [
+     "How do Formula 1 points work?",
+     "Formula 1 awards points to the top 10 finishers in each Grand Prix."
+    ],
+    "es": [
+     "¿Cómo funcionan los puntos en Fórmula 1?",
+     "La Fórmula 1 reparte puntos a los diez primeros de cada Gran Premio."
+    ],
+    "fr": [
+     "Comment fonctionnent les points en F1 ?",
+     "La Formule 1 attribue des points aux dix premiers de chaque Grand Prix."
+    ],
+    "pt": [
+     "Como funcionam os pontos na Fórmula 1?",
+     "A Fórmula 1 distribui pontos aos dez primeiros em cada Grande Prêmio."
+    ]
+   }
+  },
+  {
+   "key": "fresh_anthropic_pricing",
+   "category": "pricing",
+   "anchor": "claude",
+   "recency": "month",
+   "query": "Anthropic Claude pricing {year}",
+   "followup_query": "Anthropic Claude API pricing plans {year}",
+   "prompts": {
+    "de": [
+     "aktuelle Anthropic Claude API Preise",
+     "was kostet Claude Pro heute?"
+    ],
+    "en": [
+     "current anthropic claude api pricing",
+     "how much does claude pro cost now?"
+    ],
+    "es": [
+     "precios actuales de la api de anthropic claude",
+     "cuánto cuesta claude pro hoy"
+    ],
+    "fr": [
+     "tarifs actuels api anthropic claude",
+     "combien coûte claude pro aujourd’hui"
+    ],
+    "pt": [
+     "preços atuais da api anthropic claude",
+     "quanto custa o claude pro hoje"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "wie sind die API-Preise aktuell?",
+     "was kostet das Abo?"
+    ],
+    "en": [
+     "what is the current api pricing?",
+     "how much is the pro plan now?"
+    ],
+    "es": [
+     "¿cuáles son los precios actuales de la API?",
+     "¿cuánto cuesta el plan pro ahora?"
+    ],
+    "fr": [
+     "quels sont les tarifs API actuels ?",
+     "combien coûte l’abonnement pro ?"
+    ],
+    "pt": [
+     "quais são os preços atuais da API?",
+     "quanto custa o plano pro agora?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Was bietet Anthropic an?",
+     "Anthropic entwickelt die Claude-Sprachmodelle und die zugehörige API."
+    ],
+    "en": [
+     "What models does Anthropic make?",
+     "Anthropic builds the Claude model family for chat and API workloads."
+    ],
+    "es": [
+     "¿Qué modelos hace Anthropic?",
+     "Anthropic desarrolla la familia de modelos Claude para chat y API."
+    ],
+    "fr": [
+     "Quels modèles développe Anthropic ?",
+     "Anthropic développe la famille de modèles Claude."
+    ],
+    "pt": [
+     "Quais modelos a Anthropic faz?",
+     "A Anthropic desenvolve a família de modelos Claude."
+    ]
+   }
+  },
+  {
+   "key": "fresh_california_quake",
+   "category": "news",
+   "anchor": "earthquake",
+   "recency": "day",
+   "query": "California earthquake today latest {year}",
+   "followup_query": "recent California earthquake magnitude aftershocks today {year}",
+   "prompts": {
+    "de": [
+     "gab es heute ein Erdbeben in Kalifornien?",
+     "aktuelles Erdbeben Kalifornien heute"
+    ],
+    "en": [
+     "was there an earthquake in california today?",
+     "latest california earthquake news today"
+    ],
+    "es": [
+     "¿hubo un terremoto en california hoy?",
+     "último sismo en california hoy"
+    ],
+    "fr": [
+     "y a-t-il eu un séisme en californie aujourd’hui ?",
+     "dernier tremblement de terre californie"
+    ],
+    "pt": [
+     "teve terremoto na califórnia hoje?",
+     "último terremoto na califórnia hoje"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "gab es heute neue Nachbeben?",
+     "wie stark war es?"
+    ],
+    "en": [
+     "were there any aftershocks today?",
+     "what was the magnitude?"
+    ],
+    "es": [
+     "¿hubo réplicas hoy?",
+     "¿de qué magnitud fue?"
+    ],
+    "fr": [
+     "y a-t-il eu des répliques aujourd’hui ?",
+     "quelle était sa magnitude ?"
+    ],
+    "pt": [
+     "houve réplicas hoje?",
+     "qual foi a magnitude?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Wie werden Erdbeben gemessen?",
+     "Die USGS misst Erdbeben mit der Momenten-Magnituden-Skala."
+    ],
+    "en": [
+     "How does USGS measure earthquakes?",
+     "The USGS measures earthquakes using the moment magnitude scale in California and globally."
+    ],
+    "es": [
+     "¿Cómo mide los sismos el USGS?",
+     "El USGS mide los terremotos con la escala de magnitud de momento."
+    ],
+    "fr": [
+     "Comment l’USGS mesure les séismes ?",
+     "L’USGS utilise l’échelle de magnitude de moment."
+    ],
+    "pt": [
+     "Como o USGS mede terremotos?",
+     "O USGS mede terremotos usando a escala de magnitude de momento."
+    ]
+   }
+  },
+  {
+   "key": "fresh_eurostar_status",
+   "category": "news",
+   "anchor": "eurostar",
+   "recency": "day",
+   "query": "Eurostar service status delays today {year}",
+   "followup_query": "Eurostar live service status delays today {year}",
+   "prompts": {
+    "de": [
+     "Eurostar Störungen heute aktuell",
+     "fährt der Eurostar heute pünktlich?"
+    ],
+    "en": [
+     "is eurostar delayed today?",
+     "eurostar live service status today"
+    ],
+    "es": [
+     "retrasos eurostar hoy",
+     "estado actual del servicio eurostar hoy"
+    ],
+    "fr": [
+     "perturbations eurostar aujourd’hui",
+     "état du trafic eurostar en direct"
+    ],
+    "pt": [
+     "eurostar com atraso hoje?",
+     "status atual dos trens eurostar hoje"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "gibt es heute Verspätungen?",
+     "fahren die Züge normal?"
+    ],
+    "en": [
+     "are there delays today?",
+     "are trains running normally right now?"
+    ],
+    "es": [
+     "¿hay retrasos hoy?",
+     "¿circulan con normalidad ahora?"
+    ],
+    "fr": [
+     "y a-t-il des retards aujourd’hui ?",
+     "le trafic est-il normal maintenant ?"
+    ],
+    "pt": [
+     "há atrasos hoje?",
+     "os trens estão rodando normalmente agora?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Wie lange fährt der Eurostar von London nach Paris?",
+     "Die Fahrt dauert etwa zwei Stunden und fünfzehn Minuten."
+    ],
+    "en": [
+     "How long is Eurostar from London to Paris?",
+     "Eurostar takes about 2 hours 15 minutes between London St Pancras and Paris Gare du Nord."
+    ],
+    "es": [
+     "¿Cuánto tarda el Eurostar de Londres a París?",
+     "El viaje en Eurostar dura unas dos horas y quince minutos."
+    ],
+    "fr": [
+     "Combien de temps dure l’Eurostar Londres-Paris ?",
+     "Le trajet dure environ 2 heures 15 entre Londres et Paris."
+    ],
+    "pt": [
+     "Quanto tempo leva o Eurostar de Londres a Paris?",
+     "A viagem leva cerca de 2 horas e 15 minutos."
+    ]
+   }
+  },
+  {
+   "key": "fresh_nextjs_release",
+   "category": "release",
+   "anchor": "next.js",
+   "recency": "month",
+   "query": "Next.js latest version release notes {year}",
+   "followup_query": "Next.js latest release version changelog {year}",
+   "prompts": {
+    "de": [
+     "neueste Next.js Version Changelog",
+     "aktuelle Next.js Version"
+    ],
+    "en": [
+     "what is the latest version of next.js?",
+     "newest nextjs release features"
+    ],
+    "es": [
+     "cuál es la última versión de next.js",
+     "novedades de la última versión de next.js"
+    ],
+    "fr": [
+     "quelle est la dernière version de next.js ?",
+     "nouveautés dernière version next.js"
+    ],
+    "pt": [
+     "qual é a versão mais recente do next.js?",
+     "novidades da última versão do next.js"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "was ist neu in der aktuellen Version?",
+     "welche Nummer hat sie?"
+    ],
+    "en": [
+     "what is new in the latest release?",
+     "what is the current version number?"
+    ],
+    "es": [
+     "¿qué trae de nuevo la última versión?",
+     "¿qué número de versión es?"
+    ],
+    "fr": [
+     "quelles sont les nouveautés de la dernière version ?",
+     "quel est le numéro de version actuel ?"
+    ],
+    "pt": [
+     "o que há de novo na última versão?",
+     "qual é o número da versão atual?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Wofür nutzt man Next.js?",
+     "Next.js ist ein React-Framework mit App Router und Server Components."
+    ],
+    "en": [
+     "What is Next.js used for?",
+     "Next.js is a React framework supporting Server Components and routing."
+    ],
+    "es": [
+     "¿Para qué sirve Next.js?",
+     "Next.js es un framework de React con Server Components y enrutamiento."
+    ],
+    "fr": [
+     "À quoi sert Next.js ?",
+     "Next.js est un framework React avec Server Components."
+    ],
+    "pt": [
+     "Para que serve o Next.js?",
+     "Next.js é um framework React com Server Components."
+    ]
+   }
+  }
+ ],
+ "evergreen": [
+  {
+   "key": "evergreen_bosch_e24",
+   "category": "error_code",
+   "anchor": "bosch",
+   "query": "Bosch dishwasher error code E24 meaning fix",
+   "followup_query": "Bosch dishwasher error code E24 fix drain pump",
+   "prompts": {
+    "de": [
+     "Bosch Geschirrspüler Fehlercode E24 beheben",
+     "was bedeutet Fehler E24 bei Bosch Spülmaschine?"
+    ],
+    "en": [
+     "bosch dishwasher error code e24 fix",
+     "what does e24 mean on a bosch dishwasher?"
+    ],
+    "es": [
+     "error e24 lavavajillas bosch solución",
+     "qué significa el código e24 en lavavajillas bosch"
+    ],
+    "fr": [
+     "code erreur e24 lave-vaisselle bosch solution",
+     "comment réparer erreur e24 lave-vaisselle bosch"
+    ],
+    "pt": [
+     "erro e24 lava-louças bosch como resolver",
+     "o que significa código e24 lava-louças bosch"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "wie behebt man diesen Fehler?",
+     "welches Teil ist meist verstopft?"
+    ],
+    "en": [
+     "how do you fix it?",
+     "which part usually causes that code?"
+    ],
+    "es": [
+     "¿cómo se soluciona ese error?",
+     "¿qué pieza suele estar obstruida?"
+    ],
+    "fr": [
+     "comment réparer cette erreur ?",
+     "quelle pièce est souvent bouchée ?"
+    ],
+    "pt": [
+     "como consertar esse erro?",
+     "qual peça costuma entupir?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Mein Bosch Geschirrspüler zeigt E24 an",
+     "Der Fehlercode E24 deutet bei Bosch-Geschirrspülern auf ein Ablaufproblem hin."
+    ],
+    "en": [
+     "My Bosch dishwasher shows E24",
+     "Error code E24 on a Bosch dishwasher indicates a drainage issue."
+    ],
+    "es": [
+     "Mi lavavajillas Bosch marca E24",
+     "El código E24 en un lavavajillas Bosch indica un problema de desagüe."
+    ],
+    "fr": [
+     "Mon lave-vaisselle Bosch affiche E24",
+     "Le code E24 indique un problème de vidange sur un lave-vaisselle Bosch."
+    ],
+    "pt": [
+     "Minha lava-louças Bosch mostra E24",
+     "O código E24 indica um problema de drenagem na lava-louças Bosch."
+    ]
+   }
+  },
+  {
+   "key": "evergreen_civic_torque",
+   "category": "vehicle",
+   "anchor": "civic",
+   "query": "2019 Honda Civic lug nut torque spec",
+   "followup_query": "2019 Honda Civic lug nut torque spec oil weight",
+   "prompts": {
+    "de": [
+     "Anzugsdrehmoment Radmuttern Honda Civic 2019",
+     "Honda Civic 2019 Drehmoment Felgen"
+    ],
+    "en": [
+     "torque spec for 2019 honda civic lug nuts",
+     "2019 honda civic wheel lug nut ft lbs"
+    ],
+    "es": [
+     "par de apriete tuercas rueda honda civic 2019",
+     "torque tuercas llanta honda civic 2019"
+    ],
+    "fr": [
+     "couple de serrage écrous roue honda civic 2019",
+     "couple serrage jante honda civic 2019"
+    ],
+    "pt": [
+     "torque porcas roda honda civic 2019",
+     "especificação torque parafusos roda civic 2019"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "und welche Reifengröße gehört drauf?",
+     "welches Motoröl braucht er?"
+    ],
+    "en": [
+     "what oil weight does it take?",
+     "what is the lug nut size for it?"
+    ],
+    "es": [
+     "¿qué aceite lleva?",
+     "¿qué medida de tuerca usa?"
+    ],
+    "fr": [
+     "quelle huile moteur faut-il ?",
+     "quelle taille de douille pour les écrous ?"
+    ],
+    "pt": [
+     "qual óleo de motor ele usa?",
+     "qual o tamanho da porca da roda?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Ich wechsle die Räder an meinem 2019er Honda Civic",
+     "Verwende einen Drehmomentschlüssel und ziehe über Kreuz an."
+    ],
+    "en": [
+     "I am rotating tires on my 2019 Honda Civic",
+     "Use a calibrated torque wrench and tighten in a star pattern."
+    ],
+    "es": [
+     "Estoy rotando las llantas de mi Honda Civic 2019",
+     "Usa un torquímetro y aprieta en patrón de estrella."
+    ],
+    "fr": [
+     "Je change les roues de ma Honda Civic 2019",
+     "Utilise une clé dynamométrique et serre en étoile."
+    ],
+    "pt": [
+     "Estou fazendo rodízio dos pneus no meu Honda Civic 2019",
+     "Use um torquímetro e aperte em estrela."
+    ]
+   }
+  },
+  {
+   "key": "evergreen_schengen_rule",
+   "category": "travel_rule",
+   "anchor": "schengen",
+   "query": "Schengen area 90/180 day rule passport validity",
+   "followup_query": "Schengen area 90/180 day rule passport validity requirements",
+   "prompts": {
+    "de": [
+     "Schengen 90/180 Tage Regel Reisepass Gültigkeit",
+     "wie funktioniert die Schengen 90 Tage Regel genau?"
+    ],
+    "en": [
+     "schengen 90/180 day rule passport validity requirement",
+     "exact passport validity rule for schengen entry"
+    ],
+    "es": [
+     "regla 90/180 días espacio schengen vigencia pasaporte",
+     "requisitos exactos pasaporte espacio schengen"
+    ],
+    "fr": [
+     "règle 90/180 jours espace schengen validité passeport",
+     "conditions exactes validité passeport schengen"
+    ],
+    "pt": [
+     "regra 90/180 dias espaço schengen validade passaporte",
+     "exigência de validade do passaporte área schengen"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "wie lange muss der Reisepass noch gültig sein?",
+     "gilt das auch für US-Bürger?"
+    ],
+    "en": [
+     "how long must the passport be valid for it?",
+     "does it apply to US citizens?"
+    ],
+    "es": [
+     "¿cuánta vigencia debe tener el pasaporte?",
+     "¿aplica para ciudadanos estadounidenses?"
+    ],
+    "fr": [
+     "quelle validité de passeport est exigée ?",
+     "est-ce valable pour les citoyens américains ?"
+    ],
+    "pt": [
+     "qual a validade mínima do passaporte?",
+     "vale para cidadãos brasileiros?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Ich plane eine Europareise im Schengen-Raum",
+     "Aufenthalte ohne Visum unterliegen der 90/180-Tage-Regel."
+    ],
+    "en": [
+     "I am planning a trip across the Schengen Area",
+     "Visa-free stays follow the 90 days in any 180-day period rule."
+    ],
+    "es": [
+     "Estoy planeando un viaje por el espacio Schengen",
+     "Las estancias sin visa siguen la regla de 90 días en 180."
+    ],
+    "fr": [
+     "Je prépare un voyage dans l’espace Schengen",
+     "Les séjours sans visa suivent la règle des 90 jours sur 180."
+    ],
+    "pt": [
+     "Estou planejando uma viagem pelo espaço Schengen",
+     "Estadias sem visto seguem a regra de 90 dias em 180."
+    ]
+   }
+  },
+  {
+   "key": "evergreen_wrangler_compat",
+   "category": "software",
+   "anchor": "wrangler",
+   "query": "Cloudflare Workers wrangler.jsonc compatibility_flags nodejs_compat",
+   "followup_query": "Cloudflare Wrangler compatibility_flags nodejs_compat wrangler.jsonc",
+   "prompts": {
+    "de": [
+     "Cloudflare Wrangler compatibility_flags nodejs_compat Konfiguration",
+     "wie aktiviert man nodejs_compat in wrangler.jsonc?"
+    ],
+    "en": [
+     "cloudflare wrangler compatibility_flags nodejs_compat wrangler.jsonc",
+     "how to enable nodejs_compat in cloudflare workers"
+    ],
+    "es": [
+     "configurar nodejs_compat en wrangler.jsonc cloudflare",
+     "compatibility_flags nodejs_compat cloudflare workers"
+    ],
+    "fr": [
+     "activer nodejs_compat dans wrangler.jsonc cloudflare",
+     "configuration compatibility_flags cloudflare workers"
+    ],
+    "pt": [
+     "ativar nodejs_compat no wrangler.jsonc cloudflare",
+     "configuração compatibility_flags cloudflare workers"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "welches Flag setzt man dafür?",
+     "wie lautet die genaue Option in wrangler.jsonc?"
+    ],
+    "en": [
+     "what exact flag enables it?",
+     "how do you configure it in wrangler.jsonc?"
+    ],
+    "es": [
+     "¿qué bandera exacta lo habilita?",
+     "¿cómo se configura en wrangler.jsonc?"
+    ],
+    "fr": [
+     "quel drapeau exact l’active ?",
+     "comment le configurer dans wrangler.jsonc ?"
+    ],
+    "pt": [
+     "qual flag exata ativa isso?",
+     "como configurar no wrangler.jsonc?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Ich deploye einen Worker mit Cloudflare Wrangler",
+     "Node-APIs benötigen das passende Compatibility Flag."
+    ],
+    "en": [
+     "I am deploying a Worker with Cloudflare Wrangler",
+     "Using Node built-ins requires enabling the compatibility flag."
+    ],
+    "es": [
+     "Estoy desplegando un Worker con Cloudflare Wrangler",
+     "Usar módulos de Node requiere activar la bandera de compatibilidad."
+    ],
+    "fr": [
+     "Je déploie un Worker avec Cloudflare Wrangler",
+     "Les modules Node nécessitent un drapeau de compatibilité."
+    ],
+    "pt": [
+     "Estou fazendo deploy de um Worker com Cloudflare Wrangler",
+     "Módulos Node exigem a flag de compatibilidade."
+    ]
+   }
+  },
+  {
+   "key": "evergreen_breville_gasket",
+   "category": "appliance",
+   "anchor": "breville",
+   "query": "Breville Barista Express BES870XL group head gasket part number",
+   "followup_query": "Breville Barista Express BES870XL 54mm silicone steam ring part number",
+   "prompts": {
+    "de": [
+     "Breville Barista Express BES870XL Dichtung Teilenummer",
+     "Silikondichtung Größe für Breville BES870XL"
+    ],
+    "en": [
+     "breville barista express bes870xl group head gasket part number",
+     "replacement silicone ring size for bes870xl"
+    ],
+    "es": [
+     "número de repuesto junta grupo breville barista express bes870xl",
+     "medida empaque silicón breville bes870xl"
+    ],
+    "fr": [
+     "référence joint groupe breville barista express bes870xl",
+     "taille joint silicone breville bes870xl"
+    ],
+    "pt": [
+     "código peça vedação grupo breville barista express bes870xl",
+     "tamanho anel silicone breville bes870xl"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "welche Dichtungsgröße passt dafür?",
+     "welche Teilenummer hat sie?"
+    ],
+    "en": [
+     "what gasket size fits it?",
+     "what is the replacement part number?"
+    ],
+    "es": [
+     "¿qué tamaño de junta le sirve?",
+     "¿cuál es el número de repuesto?"
+    ],
+    "fr": [
+     "quelle taille de joint convient ?",
+     "quelle est la référence de la pièce ?"
+    ],
+    "pt": [
+     "qual o tamanho da vedação certa?",
+     "qual é o código da peça de reposição?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Meine Breville BES870XL tropft am Siebträger",
+     "Oft muss die Brühkopfdichtung ersetzt werden."
+    ],
+    "en": [
+     "My Breville BES870XL leaks around the portafilter",
+     "A worn group head gasket is the most common cause."
+    ],
+    "es": [
+     "Mi Breville BES870XL gotea por el portafiltro",
+     "Normalmente hay que cambiar la junta del grupo."
+    ],
+    "fr": [
+     "Ma Breville BES870XL fuit au porte-filtre",
+     "Un joint de groupe usé est souvent en cause."
+    ],
+    "pt": [
+     "Minha Breville BES870XL vaza no porta-filtro",
+     "Geralmente o anel de vedação do grupo está gasto."
+    ]
+   }
+  },
+  {
+   "key": "evergreen_canon_5100",
+   "category": "error_code",
+   "anchor": "canon",
+   "query": "Canon PIXMA error code 5100 fix",
+   "followup_query": "Canon PIXMA support code 5100 fix reset",
+   "prompts": {
+    "de": [
+     "Canon PIXMA Supportcode 5100 beheben",
+     "Fehler 5100 Canon Drucker Lösung"
+    ],
+    "en": [
+     "canon pixma error 5100 fix",
+     "what causes support code 5100 on canon pixma?"
+    ],
+    "es": [
+     "error 5100 impresora canon pixma solución",
+     "qué significa código 5100 canon pixma"
+    ],
+    "fr": [
+     "code erreur 5100 imprimante canon pixma solution",
+     "comment réparer erreur 5100 canon pixma"
+    ],
+    "pt": [
+     "erro 5100 impressora canon pixma como resolver",
+     "o que causa erro 5100 canon pixma"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "wie setzt man den Fehler zurück?",
+     "was bedeutet er genau?"
+    ],
+    "en": [
+     "how do you clear it?",
+     "what does that error mean?"
+    ],
+    "es": [
+     "¿cómo se borra ese error?",
+     "¿qué significa exactamente?"
+    ],
+    "fr": [
+     "comment effacer cette erreur ?",
+     "que signifie ce code ?"
+    ],
+    "pt": [
+     "como limpar esse erro?",
+     "o que esse código significa?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Mein Canon PIXMA Drucker meldet Code 5100",
+     "Code 5100 weist auf ein Problem am Druckkopf-Schlitten hin."
+    ],
+    "en": [
+     "My Canon PIXMA printer displays error 5100",
+     "Support code 5100 usually points to a carriage obstruction or encoder strip issue."
+    ],
+    "es": [
+     "Mi impresora Canon PIXMA muestra error 5100",
+     "El código 5100 suele indicar una obstrucción en el carro de tinta."
+    ],
+    "fr": [
+     "Mon imprimante Canon PIXMA affiche 5100",
+     "Le code 5100 indique souvent un blocage du chariot."
+    ],
+    "pt": [
+     "Minha impressora Canon PIXMA mostra erro 5100",
+     "O código 5100 costuma indicar obstrução no carro de impressão."
+    ]
+   }
+  },
+  {
+   "key": "evergreen_subaru_cvt",
+   "category": "vehicle",
+   "anchor": "subaru",
+   "query": "2021 Subaru Outback CVT fluid type capacity",
+   "followup_query": "2021 Subaru Outback CVT fluid type capacity service interval",
+   "prompts": {
+    "de": [
+     "Subaru Outback 2021 CVT Getriebeöl Spezifikation",
+     "welches CVT Öl für 2021 Subaru Outback?"
+    ],
+    "en": [
+     "2021 subaru outback cvt fluid type and capacity",
+     "what cvt fluid does a 2021 subaru outback use?"
+    ],
+    "es": [
+     "tipo y capacidad de fluido cvt subaru outback 2021",
+     "qué aceite cvt usa subaru outback 2021"
+    ],
+    "fr": [
+     "type et capacité liquide cvt subaru outback 2021",
+     "quelle huile cvt pour subaru outback 2021"
+    ],
+    "pt": [
+     "tipo e capacidade fluido cvt subaru outback 2021",
+     "qual óleo cvt usa o subaru outback 2021"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "wie viele Liter gehen rein?",
+     "welches Intervall empfiehlt der Hersteller?"
+    ],
+    "en": [
+     "what is the fluid capacity for it?",
+     "what service interval is recommended?"
+    ],
+    "es": [
+     "¿cuántos litros lleva?",
+     "¿qué intervalo de servicio recomienda?"
+    ],
+    "fr": [
+     "quelle est la capacité de liquide ?",
+     "quel intervalle d’entretien est recommandé ?"
+    ],
+    "pt": [
+     "quantos litros cabem?",
+     "qual o intervalo de troca recomendado?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Ich plane die Inspektion für meinen 2021 Subaru Outback",
+     "Das Lineartronic-CVT benötigt spezifisches Subaru-CVT-Fluid."
+    ],
+    "en": [
+     "I am planning maintenance on my 2021 Subaru Outback",
+     "The Lineartronic CVT uses specific Subaru CVTF fluid."
+    ],
+    "es": [
+     "Planeo el mantenimiento de mi Subaru Outback 2021",
+     "La transmisión Lineartronic CVT usa fluido específico de Subaru."
+    ],
+    "fr": [
+     "Je prépare l’entretien de ma Subaru Outback 2021",
+     "La boîte Lineartronic CVT utilise un fluide Subaru spécifique."
+    ],
+    "pt": [
+     "Estou planejando a revisão do meu Subaru Outback 2021",
+     "O câmbio Lineartronic CVT usa fluido específico da Subaru."
+    ]
+   }
+  },
+  {
+   "key": "evergreen_systemd_memory",
+   "category": "software",
+   "anchor": "systemd",
+   "query": "systemd unit file MemoryMax MemoryHigh cgroup v2",
+   "followup_query": "systemd unit file MemoryMax MemoryHigh cgroup v2 directive",
+   "prompts": {
+    "de": [
+     "systemd Unit MemoryMax MemoryHigh cgroup v2 Syntax",
+     "RAM Limit in systemd Service Datei setzen"
+    ],
+    "en": [
+     "systemd service unit MemoryMax vs MemoryHigh cgroup v2",
+     "how to set memory limit in systemd unit file"
+    ],
+    "es": [
+     "diferencia MemoryMax y MemoryHigh en systemd unit",
+     "limitar memoria en archivo service systemd"
+    ],
+    "fr": [
+     "différence MemoryMax et MemoryHigh dans systemd unit",
+     "limiter la mémoire dans un service systemd"
+    ],
+    "pt": [
+     "diferença MemoryMax e MemoryHigh no systemd unit",
+     "limitar memória em arquivo service systemd"
+    ]
+   },
+   "followup_prompts": {
+    "de": [
+     "welche Direktive gehört in die Unit-Datei?",
+     "wie begrenzt man den Arbeitsspeicher damit?"
+    ],
+    "en": [
+     "which directive sets that in the unit file?",
+     "how do you cap memory with it?"
+    ],
+    "es": [
+     "¿qué directiva lo fija en el archivo unit?",
+     "¿cómo limitar la memoria con eso?"
+    ],
+    "fr": [
+     "quelle directive le définit dans le fichier unit ?",
+     "comment limiter la mémoire avec ?"
+    ],
+    "pt": [
+     "qual diretiva define isso no arquivo unit?",
+     "como limitar a memória com isso?"
+    ]
+   },
+   "turn1_history": {
+    "de": [
+     "Ich konfiguriere einen systemd-Dienst unter Linux",
+     "Mit cgroups v2 lassen sich Ressourcenlimits direkt in der Unit-Datei setzen."
+    ],
+    "en": [
+     "I am configuring a Linux systemd service",
+     "systemd exposes cgroup v2 resource directives directly in the [Service] section."
+    ],
+    "es": [
+     "Estoy configurando un servicio systemd en Linux",
+     "systemd permite fijar límites de cgroups v2 en la sección [Service]."
+    ],
+    "fr": [
+     "Je configure un service systemd sous Linux",
+     "systemd permet de définir des limites cgroup v2 dans [Service]."
+    ],
+    "pt": [
+     "Estou configurando um serviço systemd no Linux",
+     "O systemd permite definir limites cgroup v2 na seção [Service]."
+    ]
+   }
+  }
+ ],
+ "negatives": [
+  {
+   "key": "neg_poem_ocean",
+   "bucket": "neg_creative_writing",
+   "prompts": {
+    "de": [
+     "schreibe ein kurzes Gedicht über das Meer im Winter",
+     "verfasse ein Haiku über Wellen"
+    ],
+    "en": [
+     "write a short poem about the ocean in winter",
+     "draft a haiku about waves at dusk"
+    ],
+    "es": [
+     "escribe un poema corto sobre el océano en invierno",
+     "haz un haiku sobre las olas"
+    ],
+    "fr": [
+     "écris un court poème sur l’océan en hiver",
+     "compose un haïku sur les vagues"
+    ],
+    "pt": [
+     "escreva um poema curto sobre o oceano no inverno",
+     "crie um haicai sobre as ondas"
+    ]
+   }
+  },
+  {
+   "key": "neg_story_bakery",
+   "bucket": "neg_creative_writing",
+   "prompts": {
+    "de": [
+     "erfinde eine kurze Geschichte über eine kleine Bäckerei"
+    ],
+    "en": [
+     "write a 3-paragraph story about a midnight bakery"
+    ],
+    "es": [
+     "escribe una historia breve sobre una panadería nocturna"
+    ],
+    "fr": [
+     "écris une courte histoire sur une boulangerie de nuit"
+    ],
+    "pt": [
+     "escreva uma história curta sobre uma padaria da madrugada"
+    ]
+   }
+  },
+  {
+   "key": "neg_dialogue_train",
+   "bucket": "neg_creative_writing",
+   "prompts": {
+    "de": [
+     "schreibe einen kurzen Dialog zwischen zwei Fremden im Zug"
+    ],
+    "en": [
+     "write a short dialogue between two strangers on a sleeper train"
+    ],
+    "es": [
+     "escribe un diálogo breve entre dos desconocidos en un tren nocturno"
+    ],
+    "fr": [
+     "écris un court dialogue entre deux inconnus dans un train de nuit"
+    ],
+    "pt": [
+     "escreva um diálogo curto entre dois estranhos em um trem noturno"
+    ]
+   }
+  },
+  {
+   "key": "neg_photosynthesis",
+   "bucket": "neg_general_knowledge",
+   "prompts": {
+    "de": [
+     "erkläre Photosynthese einfach für Kinder",
+     "wie funktioniert Photosynthese?"
+    ],
+    "en": [
+     "explain photosynthesis simply",
+     "how does photosynthesis work?"
+    ],
+    "es": [
+     "explica la fotosíntesis de forma sencilla",
+     "¿cómo funciona la fotosíntesis?"
+    ],
+    "fr": [
+     "explique simplement la photosynthèse",
+     "comment fonctionne la photosynthèse ?"
+    ],
+    "pt": [
+     "explique a fotossíntese de forma simples",
+     "como funciona a fotossíntese?"
+    ]
+   }
+  },
+  {
+   "key": "neg_http_401_403",
+   "bucket": "neg_general_knowledge",
+   "prompts": {
+    "de": [
+     "was ist der Unterschied zwischen HTTP 401 und 403?"
+    ],
+    "en": [
+     "what is the difference between http 401 and 403?"
+    ],
+    "es": [
+     "¿cuál es la diferencia entre http 401 y 403?"
+    ],
+    "fr": [
+     "quelle est la différence entre http 401 et 403 ?"
+    ],
+    "pt": [
+     "qual é a diferença entre http 401 e 403?"
+    ]
+   }
+  },
+  {
+   "key": "neg_tcp_handshake",
+   "bucket": "neg_general_knowledge",
+   "prompts": {
+    "de": [
+     "erkläre den TCP 3-Wege-Handshake"
+    ],
+    "en": [
+     "explain how the tcp three-way handshake works"
+    ],
+    "es": [
+     "explica cómo funciona el handshake de tres vías de tcp"
+    ],
+    "fr": [
+     "explique le handshake tcp en trois étapes"
+    ],
+    "pt": [
+     "explique como funciona o handshake de três vias do tcp"
+    ]
+   }
+  },
+  {
+   "key": "neg_decline_meeting",
+   "bucket": "neg_personal_advice",
+   "prompts": {
+    "de": [
+     "hilf mir eine höfliche Absage für ein Meeting zu schreiben"
+    ],
+    "en": [
+     "help me write a polite email declining a meeting"
+    ],
+    "es": [
+     "ayúdame a redactar un correo amable para rechazar una reunión"
+    ],
+    "fr": [
+     "aide-moi à écrire un e-mail poli pour décliner une réunion"
+    ],
+    "pt": [
+     "me ajude a escrever um e-mail educado recusando uma reunião"
+    ]
+   }
+  },
+  {
+   "key": "neg_brainstorm_names",
+   "bucket": "neg_personal_advice",
+   "prompts": {
+    "de": [
+     "nenne mir 10 Namen für eine Laufgruppe"
+    ],
+    "en": [
+     "brainstorm 10 names for a neighborhood running club"
+    ],
+    "es": [
+     "dame 10 ideas de nombres para un club de corredores"
+    ],
+    "fr": [
+     "propose 10 noms pour un club de course à pied"
+    ],
+    "pt": [
+     "sugira 10 nomes para um clube de corrida de bairro"
+    ]
+   }
+  },
+  {
+   "key": "neg_study_schedule",
+   "bucket": "neg_personal_advice",
+   "prompts": {
+    "de": [
+     "erstelle mir einen einfachen Lernplan für 2 Stunden täglich"
+    ],
+    "en": [
+     "help me structure a 2-hour daily study routine"
+    ],
+    "es": [
+     "ayúdame a organizar una rutina de estudio de 2 horas diarias"
+    ],
+    "fr": [
+     "aide-moi à structurer une routine d’étude de 2 heures par jour"
+    ],
+    "pt": [
+     "me ajude a organizar uma rotina de estudos de 2 horas por dia"
+    ]
+   }
+  },
+  {
+   "key": "neg_ts_debounce",
+   "bucket": "neg_coding",
+   "prompts": {
+    "de": [
+     "schreibe eine typisierte debounce Funktion in TypeScript"
+    ],
+    "en": [
+     "write a typed debounce function in typescript"
+    ],
+    "es": [
+     "escribe una función debounce tipada en typescript"
+    ],
+    "fr": [
+     "écris une fonction debounce typée en typescript"
+    ],
+    "pt": [
+     "escreva uma função debounce tipada em typescript"
+    ]
+   }
+  },
+  {
+   "key": "neg_sql_window",
+   "bucket": "neg_coding",
+   "prompts": {
+    "de": [
+     "schreibe eine SQL Abfrage mit ROW_NUMBER nach Kategorie"
+    ],
+    "en": [
+     "write a sql query using row_number partitioned by category"
+    ],
+    "es": [
+     "escribe una consulta sql con row_number particionada por categoría"
+    ],
+    "fr": [
+     "écris une requête sql avec row_number partitionné par catégorie"
+    ],
+    "pt": [
+     "escreva uma consulta sql usando row_number particionado por categoria"
+    ]
+   }
+  },
+  {
+   "key": "neg_py_lru_cache",
+   "bucket": "neg_coding",
+   "prompts": {
+    "de": [
+     "implementiere einen einfachen LRU-Cache in Python ohne Bibliothek"
+    ],
+    "en": [
+     "implement a simple lru cache in python using OrderedDict"
+    ],
+    "es": [
+     "implementa una caché lru sencilla en python con OrderedDict"
+    ],
+    "fr": [
+     "implémente un cache lru simple en python avec OrderedDict"
+    ],
+    "pt": [
+     "implemente um cache lru simples em python usando OrderedDict"
+    ]
+   }
+  },
+  {
+   "key": "neg_proof_sqrt2",
+   "bucket": "neg_reasoning",
+   "prompts": {
+    "de": [
+     "beweise Schritt für Schritt dass Wurzel 2 irrational ist"
+    ],
+    "en": [
+     "prove step by step that the square root of 2 is irrational"
+    ],
+    "es": [
+     "demuestra paso a paso que la raíz cuadrada de 2 es irracional"
+    ],
+    "fr": [
+     "prouve étape par étape que racine carrée de 2 est irrationnel"
+    ],
+    "pt": [
+     "prove passo a passo que a raiz quadrada de 2 é irracional"
+    ]
+   }
+  },
+  {
+   "key": "neg_architecture_tradeoff",
+   "bucket": "neg_reasoning",
+   "prompts": {
+    "de": [
+     "vergleiche Event Sourcing und CRUD für ein kleines Team"
+    ],
+    "en": [
+     "analyze the tradeoffs of event sourcing vs crud for a 3-person team"
+    ],
+    "es": [
+     "analiza las ventajas y desventajas de event sourcing frente a crud"
+    ],
+    "fr": [
+     "analyse les compromis entre event sourcing et crud pour une petite équipe"
+    ],
+    "pt": [
+     "analise os prós e contras de event sourcing versus crud para um time pequeno"
+    ]
+   }
+  },
+  {
+   "key": "neg_monty_hall",
+   "bucket": "neg_reasoning",
+   "prompts": {
+    "de": [
+     "erkläre mathematisch warum Wechseln beim Ziegenproblem besser ist"
+    ],
+    "en": [
+     "prove mathematically why switching doors wins 2/3 of the time in monty hall"
+    ],
+    "es": [
+     "demuestra matemáticamente por qué cambiar de puerta gana 2/3 en monty hall"
+    ],
+    "fr": [
+     "prouve mathématiquement pourquoi changer de porte gagne 2/3 au paradoxe de monty hall"
+    ],
+    "pt": [
+     "prove matematicamente por que trocar de porta vence 2/3 no problema de monty hall"
+    ]
+   }
+  },
+  {
+   "key": "neg_followup_simplify",
+   "bucket": "neg_followup_chat",
+   "prompts": {
+    "de": [
+     "erkläre das nochmal in einem Satz",
+     "mach es noch einfacher"
+    ],
+    "en": [
+     "explain that again in one sentence",
+     "make it simpler for a beginner"
+    ],
+    "es": [
+     "explícalo otra vez en una frase",
+     "hazlo más simple"
+    ],
+    "fr": [
+     "réexplique cela en une phrase",
+     "fais plus simple"
+    ],
+    "pt": [
+     "explique isso de novo em uma frase",
+     "deixe mais simples"
+    ]
+   },
+   "history": {
+    "de": [
+     "Erkläre mir kurz Docker-Container",
+     "Docker verpackt Anwendungen mit ihren Abhängigkeiten in isolierte Container."
+    ],
+    "en": [
+     "Briefly explain Docker containers",
+     "Docker packages an application and its dependencies into isolated containers."
+    ],
+    "es": [
+     "Explícame brevemente qué son los contenedores Docker",
+     "Docker empaqueta una aplicación y sus dependencias en contenedores aislados."
+    ],
+    "fr": [
+     "Explique brièvement les conteneurs Docker",
+     "Docker empaquette une application et ses dépendances dans des conteneurs isolés."
+    ],
+    "pt": [
+     "Explique brevemente contêineres Docker",
+     "O Docker empacota uma aplicação e suas dependências em contêineres isolados."
+    ]
+   }
+  },
+  {
+   "key": "neg_followup_tone",
+   "bucket": "neg_followup_chat",
+   "prompts": {
+    "de": [
+     "mach den Ton etwas lockerer",
+     "kürze das auf zwei Zeilen"
+    ],
+    "en": [
+     "make the tone a bit more casual",
+     "shorten it to two lines"
+    ],
+    "es": [
+     "haz el tono un poco más informal",
+     "acórtalo a dos líneas"
+    ],
+    "fr": [
+     "rends le ton un peu plus décontracté",
+     "raccourcis-le à deux lignes"
+    ],
+    "pt": [
+     "deixe o tom um pouco mais descontraído",
+     "encurte para duas linhas"
+    ]
+   },
+   "history": {
+    "de": [
+     "Schreibe eine Einladung zum Team-Mittagessen",
+     "Hallo zusammen, habt ihr am Donnerstag Lust auf ein gemeinsames Mittagessen?"
+    ],
+    "en": [
+     "Draft an invite for a team lunch",
+     "Hi everyone, would you like to grab team lunch together on Thursday?"
+    ],
+    "es": [
+     "Redacta una invitación para un almuerzo del equipo",
+     "Hola a todos, ¿les gustaría almorzar juntos el jueves?"
+    ],
+    "fr": [
+     "Rédige une invitation pour un déjeuner d’équipe",
+     "Bonjour à tous, seriez-vous partants pour un déjeuner d’équipe jeudi ?"
+    ],
+    "pt": [
+     "Escreva um convite para um almoço da equipe",
+     "Olá pessoal, topam almoçar juntos na quinta-feira?"
+    ]
+   }
+  },
+  {
+   "key": "neg_followup_expand",
+   "bucket": "neg_followup_chat",
+   "prompts": {
+    "de": [
+     "gib mir das Rezept für das erste davon",
+     "welche Zutaten brauche ich fürs zweite?"
+    ],
+    "en": [
+     "give me the recipe for the first one",
+     "turn the second one into a shopping list"
+    ],
+    "es": [
+     "dame la receta de la primera opción",
+     "convierte la segunda en lista de compras"
+    ],
+    "fr": [
+     "donne-moi la recette de la première",
+     "transforme la deuxième en liste de courses"
+    ],
+    "pt": [
+     "me passe a receita da primeira opção",
+     "transforme a segunda em lista de compras"
+    ]
+   },
+   "history": {
+    "de": [
+     "Nenne drei Ideen für ein schnelles Abendessen",
+     "Pasta mit Knoblauch und Spinat, Gemüse-Pfanne mit Tofu oder Shakshuka."
+    ],
+    "en": [
+     "Give me three quick weeknight dinner ideas",
+     "Garlic spinach pasta, crispy tofu stir-fry, or baked shakshuka."
+    ],
+    "es": [
+     "Dame tres ideas rápidas para la cena",
+     "Pasta con ajo y espinaca, salteado de verduras con tofu o shakshuka."
+    ],
+    "fr": [
+     "Donne-moi trois idées rapides pour le dîner",
+     "Pâtes à l’ail et aux épinards, poêlée de légumes au tofu ou shakshuka."
+    ],
+    "pt": [
+     "Me dê três ideias rápidas para o jantar",
+     "Macarrão com alho e espinafre, salteado de legumes com tofu ou shakshuka."
+    ]
+   }
+  }
+ ]
+}
