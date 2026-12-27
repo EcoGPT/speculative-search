@@ -29,6 +29,8 @@ class SLMResult:
     p_search: float | None
     ms: float
     raw: str
+    #: The server gave no usable response, so ``raw`` says nothing about the model.
+    failed: bool = False
 
 
 class SLMClient:
@@ -105,7 +107,7 @@ class SLMClient:
             raw = choice["message"]["content"] or ""
             tokens = tokens_from_openai(choice.get("logprobs"))
         except (httpx.HTTPError, KeyError, IndexError, ValueError):
-            return SLMResult(None, None, _ms_since(started), "")
+            return SLMResult(None, None, _ms_since(started), "", failed=True)
         return SLMResult(
             interpretation=parse_output(raw, prefilled=self.prefill),
             p_search=search_probability(tokens, prefilled=self.prefill),

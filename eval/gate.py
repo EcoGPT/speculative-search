@@ -149,6 +149,8 @@ async def predict(
             result = await client.interpret(
                 meta["text"], history=[tuple(h) for h in meta["history"]], state=meta["state"]
             )
+        if result.failed:  # no answer is not a "no search": leave the row missing
+            return
         out[meta["id"]] = {
             "raw": result.raw,
             "p_search": result.p_search,
