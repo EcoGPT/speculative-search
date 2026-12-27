@@ -56,6 +56,13 @@ test('contract matches the Python package', () => {
 	expect(selectSearch(wants, 0.7)).toEqual({ query: 'nvidia earnings 2026', recency: 'month' });
 });
 
+test('a long message keeps its start and its end, cut where Python cuts it', () => {
+	const question = 'what does it cost today?';
+	const clipped = formatInput(`${'🌍'.repeat(2000)} ${question}`);
+	expect(clipped).toBe(`${'🌍'.repeat(1100)}\n...\n${'🌍'.repeat(380 - question.length - 1)} ${question}`);
+	expect(formatInput('🌍'.repeat(1500))).toBe('🌍'.repeat(1500));
+});
+
 test('hit, skip and every miss', async () => {
 	const calls: string[] = [];
 	const search = async (query: string) => {
