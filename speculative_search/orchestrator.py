@@ -165,13 +165,20 @@ class SpeculativeSearch:
         state: Mapping[str, Any] | None,
         started: float,
     ) -> Outcome:
-        outcome = await self._decide_and_search(user_message, history, state, started)
+        try:
+            outcome = await self._decide_and_search(user_message, history, state, started)
+        except asyncio.CancelledError:
+            self._emit(Outcome(status="cancelled", total_ms=_ms_since(started)))
+            raise
+        self._emit(outcome)
+        return outcome
+
+    def _emit(self, outcome: Outcome) -> None:
         if self.on_outcome is not None:
             try:
                 self.on_outcome(outcome)
             except Exception:  # telemetry must never fail a turn
                 pass
-        return outcome
 
     async def _decide_and_search(
         self,
@@ -198,10 +205,11 @@ class SpeculativeSearch:
             )
 
         search_started = time.perf_counter()
+        limit = max(0, self.max_results)
         base = dict(query=spec.query, recency=spec.recency, p_search=slm.p_search, slm_ms=slm.ms)
         try:
             results = await asyncio.wait_for(
-                self.search(spec.query, recency=spec.recency, max_results=self.max_results),
+                self.search(spec.query, recency=spec.recency, max_results=limit),
                 timeout=self.search_deadline_s,
             )
         except asyncio.TimeoutError:
@@ -218,9 +226,10 @@ class SpeculativeSearch:
                 total_ms=_ms_since(started),
                 **base,
             )
+        trimmed = tuple(results)[:limit]
         return Outcome(
-            status="ran" if results else "empty",
-            results=tuple(results)[: self.max_results],
+            status="ran" if trimmed else "empty",
+            results=trimmed,
             search_ms=_ms_since(search_started),
             total_ms=_ms_since(started),
             **base,

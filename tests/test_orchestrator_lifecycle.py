@@ -72,3 +72,40 @@ async def test_async_context_manager_returns_outcome_on_normal_path():
     async with spec.start("how did nvidia do?") as handle:
         outcome = await handle.settle()
     assert outcome.hit and outcome.results == tuple(HIT)
+
+
+async def test_telemetry_receives_cancelled_on_explicit_and_external_cancel():
+    seen: list[str] = []
+
+    async def search(query, *, recency, max_results):
+        return HIT
+
+    spec = SpeculativeSearch(SlowSLM(delay=0.05), search, on_outcome=lambda o: seen.append(o.status))
+
+    handle = spec.start("q1")
+    await asyncio.sleep(0.005)
+    handle.cancel()
+    outcome = await handle.settle()
+    assert outcome.status == "cancelled"
+
+    async def handler():
+        return await spec.start("q2").settle()
+
+    task = asyncio.create_task(handler())
+    await asyncio.sleep(0.005)
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    await asyncio.sleep(0.01)
+    assert seen == ["cancelled", "cancelled"]
+
+
+async def test_non_positive_max_results_returns_empty():
+    many = [SearchResult(title=str(i), url=f"https://example.com/{i}") for i in range(3)]
+
+    async def search(query, *, recency, max_results):
+        return many
+
+    for limit in (0, -1):
+        out = await SpeculativeSearch(SlowSLM(delay=0.001), search, max_results=limit).start("q").settle()
+        assert out.status == "empty" and not out.hit and out.results == ()
