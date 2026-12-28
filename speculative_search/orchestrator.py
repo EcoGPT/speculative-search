@@ -89,7 +89,7 @@ class Handle:
     _explicitly_cancelled: bool = False
 
     async def settle(self) -> Outcome:
-        """Wait for the outcome. Never raises; bounded by the two deadlines."""
+        """Wait for the outcome. Never raises on SLM or search failure; cancelling the caller cancels the search."""
         try:
             return await self._task
         except asyncio.CancelledError:
@@ -110,10 +110,7 @@ class Handle:
     async def __aexit__(self, *_: object) -> None:
         if not self._task.done():
             self.cancel()
-            try:
-                await self._task
-            except asyncio.CancelledError:
-                pass
+            await asyncio.wait({self._task})
 
     @property
     def done(self) -> bool:

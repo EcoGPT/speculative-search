@@ -202,3 +202,29 @@ async def test_non_positive_max_results_returns_empty():
     for limit in (0, -1):
         out = await SpeculativeSearch(FakeSLM(WANTS_SEARCH, delay=0.001), search_returning(many), max_results=limit).start("q").settle()
         assert out.status == "empty" and not out.hit and out.results == ()
+
+
+async def test_async_context_manager_propagates_caller_cancel_during_cleanup():
+    class SlowCleanupSLM:
+        async def interpret(self, user_message, *, history=(), state=None):
+            try:
+                await asyncio.sleep(1)
+                return SLMResult(WANTS_SEARCH, 0.99, 1000, "")
+            finally:
+                await asyncio.sleep(0.04)
+
+    spec = SpeculativeSearch(SlowCleanupSLM(), search_returning(HIT))
+    continued = False
+
+    async def caller():
+        nonlocal continued
+        async with spec.start("q"):
+            await asyncio.sleep(0.005)
+        continued = True
+
+    task = asyncio.create_task(caller())
+    await asyncio.sleep(0.02)
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    assert not continued
