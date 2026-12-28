@@ -10,12 +10,14 @@ class FakeSLM:
     def __init__(self, interpretation, p_search=0.99, delay=0.01, error=None):
         self.interpretation, self.p_search, self.delay, self.error = interpretation, p_search, delay, error
         self.calls = 0
+        self.completed = 0
 
     async def interpret(self, user_message, *, history=(), state=None):
         self.calls += 1
         await asyncio.sleep(self.delay)
         if self.error:
             raise self.error
+        self.completed += 1
         return SLMResult(self.interpretation, self.p_search, self.delay * 1000, "")
 
 
@@ -127,3 +129,72 @@ async def test_max_results_is_enforced():
     many = [SearchResult(title=str(i), url=f"https://example.com/{i}") for i in range(20)]
     outcome = await SpeculativeSearch(FakeSLM(WANTS_SEARCH), search_returning(many), max_results=3).start("q").settle()
     assert len(outcome.results) == 3
+
+
+async def test_external_cancellation_of_settle_stops_background_search():
+    slm = FakeSLM(WANTS_SEARCH, delay=0.02)
+    search = search_returning(HIT)
+    spec = SpeculativeSearch(slm, search)
+
+    async def request_handler():
+        handle = spec.start("how did nvidia do?")
+        return await handle.settle()
+
+    req = asyncio.create_task(request_handler())
+    await asyncio.sleep(0.005)
+    req.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await req
+    await asyncio.sleep(0.04)
+    assert slm.completed == 0 and search.calls == []
+
+
+async def test_async_context_manager_cancels_on_setup_error():
+    slm = FakeSLM(WANTS_SEARCH, delay=0.02)
+    search = search_returning(HIT)
+    spec = SpeculativeSearch(slm, search)
+
+    with pytest.raises(RuntimeError, match="setup boom"):
+        async with spec.start("how did nvidia do?"):
+            await asyncio.sleep(0.005)
+            raise RuntimeError("setup boom")
+
+    await asyncio.sleep(0.04)
+    assert slm.completed == 0 and search.calls == []
+
+
+async def test_async_context_manager_returns_outcome_on_normal_path():
+    spec = SpeculativeSearch(FakeSLM(WANTS_SEARCH, delay=0.005), search_returning(HIT))
+    async with spec.start("how did nvidia do?") as handle:
+        outcome = await handle.settle()
+    assert outcome.hit and outcome.results == tuple(HIT)
+
+
+async def test_telemetry_receives_cancelled_on_explicit_and_external_cancel():
+    seen: list[str] = []
+    spec = SpeculativeSearch(
+        FakeSLM(WANTS_SEARCH, delay=0.05), search_returning(HIT), on_outcome=lambda o: seen.append(o.status)
+    )
+
+    handle = spec.start("q1")
+    await asyncio.sleep(0.005)
+    handle.cancel()
+    assert (await handle.settle()).status == "cancelled"
+
+    async def handler():
+        return await spec.start("q2").settle()
+
+    task = asyncio.create_task(handler())
+    await asyncio.sleep(0.005)
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    await asyncio.sleep(0.01)
+    assert seen == ["cancelled", "cancelled"]
+
+
+async def test_non_positive_max_results_returns_empty():
+    many = [SearchResult(title=str(i), url=f"https://example.com/{i}") for i in range(3)]
+    for limit in (0, -1):
+        out = await SpeculativeSearch(FakeSLM(WANTS_SEARCH, delay=0.001), search_returning(many), max_results=limit).start("q").settle()
+        assert out.status == "empty" and not out.hit and out.results == ()
