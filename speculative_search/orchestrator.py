@@ -155,30 +155,11 @@ class SpeculativeSearch:
     ) -> Handle:
         """Begin at the earliest point the user's message is known. Returns immediately."""
         started = time.perf_counter()
-        task = asyncio.ensure_future(self._run(user_message, history, state, started))
-        return Handle(task, started)
-
-    async def _run(
-        self,
-        user_message: str,
-        history: Sequence[tuple[str, str]],
-        state: Mapping[str, Any] | None,
-        started: float,
-    ) -> Outcome:
-        try:
-            outcome = await self._decide_and_search(user_message, history, state, started)
-        except asyncio.CancelledError:
-            self._emit(Outcome(status="cancelled", total_ms=_ms_since(started)))
-            raise
-        self._emit(outcome)
-        return outcome
-
-    def _emit(self, outcome: Outcome) -> None:
+        task = asyncio.ensure_future(self._decide_and_search(user_message, history, state, started))
         if self.on_outcome is not None:
-            try:
-                self.on_outcome(outcome)
-            except Exception:  # telemetry must never fail a turn
-                pass
+            hook = self.on_outcome
+            task.add_done_callback(lambda done: _report(hook, done, started))
+        return Handle(task, started)
 
     async def _decide_and_search(
         self,
@@ -234,6 +215,21 @@ class SpeculativeSearch:
             total_ms=_ms_since(started),
             **base,
         )
+
+
+def _report(
+    hook: Callable[[Outcome], None], task: "asyncio.Task[Outcome]", started: float
+) -> None:
+    if task.cancelled():
+        outcome = Outcome(status="cancelled", total_ms=_ms_since(started))
+    elif task.exception() is not None:
+        return
+    else:
+        outcome = task.result()
+    try:
+        hook(outcome)
+    except Exception:  # telemetry must never fail a turn
+        pass
 
 
 def _ms_since(started: float) -> float:

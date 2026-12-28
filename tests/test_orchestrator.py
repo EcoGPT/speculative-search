@@ -181,6 +181,10 @@ async def test_telemetry_receives_cancelled_on_explicit_and_external_cancel():
     handle.cancel()
     assert (await handle.settle()).status == "cancelled"
 
+    immediate = spec.start("q_immediate")
+    immediate.cancel()
+    assert (await immediate.settle()).status == "cancelled"
+
     async def handler():
         return await spec.start("q2").settle()
 
@@ -190,7 +194,7 @@ async def test_telemetry_receives_cancelled_on_explicit_and_external_cancel():
     with pytest.raises(asyncio.CancelledError):
         await task
     await asyncio.sleep(0.01)
-    assert seen == ["cancelled", "cancelled"]
+    assert seen == ["cancelled", "cancelled", "cancelled"]
 
 
 async def test_non_positive_max_results_returns_empty():
