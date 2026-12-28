@@ -86,19 +86,34 @@ class Handle:
 
     _task: "asyncio.Task[Outcome]"
     _started: float = field(default_factory=time.perf_counter)
+    _explicitly_cancelled: bool = False
 
     async def settle(self) -> Outcome:
         """Wait for the outcome. Never raises; bounded by the two deadlines."""
         try:
-            return await asyncio.shield(self._task)
+            return await self._task
         except asyncio.CancelledError:
-            if self._task.cancelled():
+            if self._explicitly_cancelled and self._task.cancelled():
                 return Outcome(status="cancelled", total_ms=_ms_since(self._started))
+            if not self._task.done():
+                self._task.cancel()
             raise
 
     def cancel(self) -> None:
         """Stop the SLM call and the search, for example when the reader disconnects."""
+        self._explicitly_cancelled = True
         self._task.cancel()
+
+    async def __aenter__(self) -> Handle:
+        return self
+
+    async def __aexit__(self, *_: object) -> None:
+        if not self._task.done():
+            self.cancel()
+            try:
+                await self._task
+            except asyncio.CancelledError:
+                pass
 
     @property
     def done(self) -> bool:
