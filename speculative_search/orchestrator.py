@@ -182,12 +182,14 @@ class SpeculativeSearch:
                 status=status, p_search=slm.p_search, slm_ms=slm.ms, total_ms=_ms_since(started)
             )
 
-        search_started = time.perf_counter()
-        limit = max(0, self.max_results)
         base = dict(query=spec.query, recency=spec.recency, p_search=slm.p_search, slm_ms=slm.ms)
+        if self.max_results <= 0:
+            return Outcome(status="empty", total_ms=_ms_since(started), **base)
+
+        search_started = time.perf_counter()
         try:
             results = await asyncio.wait_for(
-                self.search(spec.query, recency=spec.recency, max_results=limit),
+                self.search(spec.query, recency=spec.recency, max_results=self.max_results),
                 timeout=self.search_deadline_s,
             )
         except asyncio.TimeoutError:
@@ -204,7 +206,7 @@ class SpeculativeSearch:
                 total_ms=_ms_since(started),
                 **base,
             )
-        trimmed = tuple(results)[:limit]
+        trimmed = tuple(results)[: self.max_results]
         return Outcome(
             status="ran" if trimmed else "empty",
             results=trimmed,

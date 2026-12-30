@@ -200,8 +200,9 @@ async def test_telemetry_receives_cancelled_on_explicit_and_external_cancel():
 async def test_non_positive_max_results_returns_empty():
     many = [SearchResult(title=str(i), url=f"https://example.com/{i}") for i in range(3)]
     for limit in (0, -1):
-        out = await SpeculativeSearch(FakeSLM(WANTS_SEARCH, delay=0.001), search_returning(many), max_results=limit).start("q").settle()
-        assert out.status == "empty" and not out.hit and out.results == ()
+        search = search_returning(many)
+        out = await SpeculativeSearch(FakeSLM(WANTS_SEARCH, delay=0.001), search, max_results=limit).start("q").settle()
+        assert out.status == "empty" and not out.hit and out.results == () and search.calls == []
 
 
 async def test_async_context_manager_propagates_caller_cancel_during_cleanup():
