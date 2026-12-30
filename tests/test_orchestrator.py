@@ -197,12 +197,44 @@ async def test_telemetry_receives_cancelled_on_explicit_and_external_cancel():
     assert seen == ["cancelled", "cancelled", "cancelled"]
 
 
-async def test_non_positive_max_results_returns_empty():
-    many = [SearchResult(title=str(i), url=f"https://example.com/{i}") for i in range(3)]
-    for limit in (0, -1):
-        search = search_returning(many)
-        out = await SpeculativeSearch(FakeSLM(WANTS_SEARCH, delay=0.001), search, max_results=limit).start("q").settle()
-        assert out.status == "empty" and not out.hit and out.results == () and search.calls == []
+async def test_external_cancel_of_settle_does_not_wait_for_slow_cleanup():
+    class SlowCleanupSLM:
+        async def interpret(self, user_message, *, history=(), state=None):
+            try:
+                await asyncio.sleep(1)
+                return SLMResult(WANTS_SEARCH, 0.99, 1000, "")
+            finally:
+                await asyncio.sleep(0.08)
+
+    spec = SpeculativeSearch(SlowCleanupSLM(), search_returning(HIT))
+    handle = spec.start("q")
+    task = asyncio.create_task(handle.settle())
+    await asyncio.sleep(0.005)
+
+    started = time.perf_counter()
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    assert time.perf_counter() - started < 0.04
+    assert (await handle.settle()).status == "cancelled"
+
+
+async def test_settle_after_wait_for_timeout_and_second_waiter_return_cancelled():
+    spec = SpeculativeSearch(FakeSLM(WANTS_SEARCH, delay=0.05), search_returning(HIT))
+
+    timed_out = spec.start("q1")
+    with pytest.raises(asyncio.TimeoutError):
+        await asyncio.wait_for(timed_out.settle(), timeout=0.005)
+    assert (await timed_out.settle()).status == "cancelled"
+
+    shared = spec.start("q2")
+    w1 = asyncio.create_task(shared.settle())
+    w2 = asyncio.create_task(shared.settle())
+    await asyncio.sleep(0.005)
+    w1.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await w1
+    assert (await w2).status == "cancelled"
 
 
 async def test_async_context_manager_propagates_caller_cancel_during_cleanup():

@@ -86,22 +86,19 @@ class Handle:
 
     _task: "asyncio.Task[Outcome]"
     _started: float = field(default_factory=time.perf_counter)
-    _explicitly_cancelled: bool = False
 
     async def settle(self) -> Outcome:
         """Wait for the outcome. Never raises on SLM or search failure; cancelling the caller cancels the search."""
         try:
-            return await self._task
+            return await asyncio.shield(self._task)
         except asyncio.CancelledError:
-            if self._explicitly_cancelled and self._task.cancelled():
+            if self._task.cancelled():
                 return Outcome(status="cancelled", total_ms=_ms_since(self._started))
-            if not self._task.done():
-                self._task.cancel()
+            self._task.cancel()
             raise
 
     def cancel(self) -> None:
         """Stop the SLM call and the search, for example when the reader disconnects."""
-        self._explicitly_cancelled = True
         self._task.cancel()
 
     async def __aenter__(self) -> Handle:
@@ -182,11 +179,8 @@ class SpeculativeSearch:
                 status=status, p_search=slm.p_search, slm_ms=slm.ms, total_ms=_ms_since(started)
             )
 
-        base = dict(query=spec.query, recency=spec.recency, p_search=slm.p_search, slm_ms=slm.ms)
-        if self.max_results <= 0:
-            return Outcome(status="empty", total_ms=_ms_since(started), **base)
-
         search_started = time.perf_counter()
+        base = dict(query=spec.query, recency=spec.recency, p_search=slm.p_search, slm_ms=slm.ms)
         try:
             results = await asyncio.wait_for(
                 self.search(spec.query, recency=spec.recency, max_results=self.max_results),
@@ -206,10 +200,9 @@ class SpeculativeSearch:
                 total_ms=_ms_since(started),
                 **base,
             )
-        trimmed = tuple(results)[: self.max_results]
         return Outcome(
-            status="ran" if trimmed else "empty",
-            results=trimmed,
+            status="ran" if results else "empty",
+            results=tuple(results)[: self.max_results],
             search_ms=_ms_since(search_started),
             total_ms=_ms_since(started),
             **base,
